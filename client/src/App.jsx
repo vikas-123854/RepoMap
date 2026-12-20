@@ -5,6 +5,7 @@ import RepoPage from './pages/RepoPage.jsx';
 import NotFoundPage from './pages/NotFoundPage.jsx';
 import LoginModal from './components/LoginModal.jsx';
 axios.defaults.baseURL = 'https://repomap-3tb7.onrender.com';
+axios.defaults.withCredentials = true;
 
 /**
  * Parse current browser URL into route state.
