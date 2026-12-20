@@ -117,13 +117,12 @@ function shouldUseSecureCookie(req) {
 function cookieOptions(req, maxAge) {
   return {
     httpOnly: true,
-    sameSite: 'lax',
-    secure: shouldUseSecureCookie(req),
+    sameSite: 'none',
+    secure: true,
     maxAge,
     path: '/',
   };
 }
-
 function setSessionCookie(req, res, user) {
   const token = signSessionJwt(user);
   res.cookie(COOKIE_NAME, token, cookieOptions(req, SESSION_MAX_AGE_MS));
@@ -250,7 +249,7 @@ router.post('/logout', (req, res) => {
   res.clearCookie(COOKIE_NAME, {
     httpOnly: true,
     sameSite: 'lax',
-    secure: shouldUseSecureCookie(req),
+    secure: true,
     path: '/',
   });
   res.json({ ok: true });
