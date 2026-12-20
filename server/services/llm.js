@@ -8,6 +8,8 @@ import { geminiBudgetBreaker } from '../utils/budgetBreaker.js';
 
 const __dirname = dirname(fileURLToPath(import.meta.url));
 dotenv.config({ path: join(__dirname, '../../.env') });
+console.log('[LLM Config] API key present:', Boolean(process.env.LLM_API_KEY));
+console.log('[LLM Config] Base URL:', process.env.LLM_BASE_URL);
 
 const client = new OpenAI({
   baseURL: process.env.LLM_BASE_URL || 'https://api.openai.com/v1',
