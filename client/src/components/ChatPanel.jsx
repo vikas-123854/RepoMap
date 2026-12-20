@@ -30,10 +30,17 @@ function safeMarkdownUrlTransform(url) {
 
 // ── SSE streaming fetch ────────────────────────────────────────────────────────
 async function streamChat({ owner, repo, branch, nodeId, messages, onDelta, onDone, onError, signal }) {
-  const res = await fetch('/api/chat', {
+  const res = await fetch('https://repomap-3tb7.onrender.com/api/chat', {
     method: 'POST',
     headers: { 'Content-Type': 'application/json' },
-    body: JSON.stringify({ owner, repo, branch, nodeId: nodeId || null, messages }),
+    credentials: 'include',
+    body: JSON.stringify({
+      owner,
+      repo,
+      branch,
+      nodeId,
+      messages,
+    }),
     signal,
   });
 
