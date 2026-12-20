@@ -23,8 +23,8 @@ const CHAT_MODEL = process.env.CHAT_MODEL || process.env.LLM_MODEL || 'gemini-fl
 
 const FALLBACK_MODELS = [
   'gemini-flash-lite-latest',
-  'gemini-3.1-flash-lite-preview',
-  'gemini-3-flash-preview',
+  'gemini-3.5-flash-lite-preview',
+  'gemini-3.8-flash-preview',
 ];
 
 const GRAPH_CANDIDATE_MODELS = Array.from(new Set([GRAPH_MODEL, ...FALLBACK_MODELS]));
